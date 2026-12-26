@@ -29,6 +29,8 @@ const config: OxlintConfig = defineConfig({
         "**/.cache/**",
         "**/.vscode/**",
         "**/.git/**",
+        // Broken on purpose; `lint:canary` lints these.
+        "tests/lint-canary/**",
     ],
     settings: frontend.settings,
     extends: [createBase(), frontend, reactConfig],

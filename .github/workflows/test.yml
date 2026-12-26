@@ -16,7 +16,7 @@ jobs:
         shardIndex: [1, 2] # [1,2,3,4,5...]
         shardTotal: [2] # [len(shardIndex)]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up pnpm and Node.js
         uses: ./.github/actions/setup-pnpm
@@ -29,7 +29,7 @@ jobs:
 
       - name: Upload blob report to GitHub Actions Artifacts
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shardIndex }}
           path: .vitest/blob/*
@@ -46,7 +46,7 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up pnpm and Node.js
         uses: ./.github/actions/setup-pnpm
 
@@ -54,7 +54,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Download blob reports from GitHub Actions Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: .vitest/blob
           pattern: blob-report-*

@@ -14,6 +14,7 @@
         "format": "oxfmt --write .",
         "format:check": "oxfmt --check .",
         "lint": "pnpm run lint:check --fix",
+        "lint:canary": "node scripts/lint-canary.ts",
         "lint:check": "oxlint .",
         "postinstall": "pnpm exec simple-git-hooks",
         "preview": "vite preview",
